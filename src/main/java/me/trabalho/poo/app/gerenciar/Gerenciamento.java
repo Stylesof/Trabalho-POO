@@ -1,4 +1,4 @@
-package me.trabalho.poo.modelo.gerenciar;
+package me.trabalho.poo.app.gerenciar;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

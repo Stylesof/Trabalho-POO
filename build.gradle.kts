@@ -7,7 +7,7 @@ group = "me.trabalho.poo"
 version = "1.0-SNAPSHOT"
 
 application {
-    mainClass.set("me.trabalho.poo.Main")
+    mainClass.set("me.trabalho.poo.app.Main")
 }
 
 repositories {
