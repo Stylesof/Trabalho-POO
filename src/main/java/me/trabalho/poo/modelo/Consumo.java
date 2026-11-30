@@ -8,6 +8,8 @@ public class Consumo implements Faturavel {
     private double valor;
     private LocalDateTime data;
 
+    public Consumo() {}
+
     public Consumo(String descricao, double valor) {
         this.descricao = descricao;
         this.valor = valor;

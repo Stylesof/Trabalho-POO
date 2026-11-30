@@ -4,11 +4,17 @@ import me.trabalho.poo.execao.ContaFechadaException;
 
 public class Conta extends Consumo {
 
-        private int codigo;
-        private double valorTotal;
-        private boolean fechada = false;
+    private int codigo;
+    private double valorTotal;
+    private boolean fechada = false;
 
-        public void consumir(Consumo consumo) {
+    public Conta() {}
+
+    public Conta(String descricao, double valor) {
+        super(descricao, valor);
+    }
+
+    public void consumir(Consumo consumo) {
             try {
                 if (!fechada) {
                     valorTotal += consumo.calcularValor();
