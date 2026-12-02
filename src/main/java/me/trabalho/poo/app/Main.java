@@ -1,6 +1,8 @@
 package me.trabalho.poo.app;
 
 import me.trabalho.poo.app.gerenciar.Gerenciamento;
+import me.trabalho.poo.modelo.Arquivo;
+import me.trabalho.poo.modelo.Reserva;
 
 import javax.swing.*;
 import java.awt.*;
@@ -19,6 +21,13 @@ public class Main {
 
         mainFrame.setLocationRelativeTo(null);
         mainFrame.setVisible(true);
+
+        Arquivo.lerArquivo();
+
+        for (Reserva res : Reserva.Reservas.values()) {
+            System.out.println(res.getCodigo());
+        }
+
     }
 
     private static void mainMenu() {
