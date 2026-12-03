@@ -3,9 +3,7 @@ package me.trabalho.poo.modelo;
 import me.trabalho.poo.execao.ReservaConflitanteException;
 
 import java.time.LocalDateTime;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 
 public class Reserva extends Conta {
 
@@ -18,7 +16,10 @@ public class Reserva extends Conta {
 
     private Conta conta;
 
-    public Reserva(int codigo) {
+    private Hospede HospedeResponsavel;
+    private List<Hospede> Hospedes = new ArrayList<>();
+
+    public Reserva(String nomeHospedeResponsavel, int codigo) {
         super(codigo);
         try {
             if (Reservas.containsKey(codigo)) {
@@ -29,6 +30,8 @@ public class Reserva extends Conta {
                 this.conta = new Conta(this.codigo);
                 this.checkIn = LocalDateTime.now();
                 this.status = "Ativo!";
+                this.HospedeResponsavel = new Hospede(nomeHospedeResponsavel);
+                this.Hospedes.add(this.HospedeResponsavel);
             }
         } catch (ReservaConflitanteException rc) {
             System.out.println(rc.getMessage());
@@ -95,5 +98,56 @@ public class Reserva extends Conta {
 
     public LocalDateTime getCheckOut() {
         return this.checkOut;
+    }
+
+    private String toStringLocalDateTime(LocalDateTime localDateTime) {
+        if (localDateTime == null) return "0,0,0,0,0,0";
+        return
+                localDateTime.getDayOfMonth() + "," +
+                localDateTime.getMonthValue() + "," +
+                localDateTime.getYear()       + "," +
+
+                localDateTime.getHour()       + "," +
+                localDateTime.getMinute()     + "," +
+                localDateTime.getSecond();
+    }
+
+    public String getDados() {
+        return
+                this.codigo                             + "," +
+                Objects.equals(this.status, "Ativo!") + "," +
+                this.conta.getDados()                   + "," +
+                toStringLocalDateTime(checkIn)          + "," +
+                toStringLocalDateTime(checkOut);
+    }
+
+    public String[] getDadosFormatados() {
+        String[] dados = this.getDados().split(",");
+
+        String dia, mes, ano, hora, min, sec, dia2, mes2, ano2, hora2, min2, sec2;
+        dia = String.format("%02d", Integer.parseInt(dados[3]));
+        mes = String.format("%02d", Integer.parseInt(dados[4]));
+        ano = String.format("%02d", Integer.parseInt(dados[5]));
+
+        hora = String.format("%02d", Integer.parseInt(dados[6]));
+        min = String.format("%02d", Integer.parseInt(dados[7]));
+        sec = String.format("%02d", Integer.parseInt(dados[8]));
+
+
+        dia2 = String.format("%02d", Integer.parseInt(dados[9]));
+        mes2 = String.format("%02d", Integer.parseInt(dados[10]));
+        ano2 = String.format("%02d", Integer.parseInt(dados[11]));
+
+        hora2 = String.format("%02d", Integer.parseInt(dados[12]));
+        min2 = String.format("%02d", Integer.parseInt(dados[13]));
+        sec2 = String.format("%02d", Integer.parseInt(dados[14]));
+
+        return new String[]{
+                dados[0],
+                this.getStatus(),
+                "R$ " + dados[2],
+                dia + "/" + mes + "/" + ano + " : " + hora + ":" + min + ":" + sec,
+                dia2 + "/" + mes2 + "/" + ano2 + " : " + hora2 + ":" + min2 + ":" + sec2,
+        };
     }
 }

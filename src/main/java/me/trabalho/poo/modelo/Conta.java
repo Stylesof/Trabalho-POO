@@ -51,4 +51,8 @@ public class Conta extends Consumo {
         this.valorTotal = valor;
     }
 
+    public String getDados() {
+        return Double.toString(this.calcularTotal());
+    }
+
 }

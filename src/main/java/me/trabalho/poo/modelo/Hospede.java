@@ -7,4 +7,11 @@ public class Hospede {
     private String documento;
     private String telefone;
 
+    public Hospede(String nome) {
+        this.nome = nome;
+    }
+
+    public String getNome() {
+        return this.nome;
+    }
 }

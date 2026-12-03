@@ -7,44 +7,28 @@ import java.util.Objects;
 
 public class Arquivo {
 
-    private static final String ARQUIVO = "reservas.poo";
+    private static final String ARQUIVO = "reservas.csv";
 
-    // [codigo] | [status] | [valorTotal] | [checkin [dia] [ano] [hora]] | [checkout [dia] [ano] [hora]]
+    // [codigo] | [status] | [valorTotal] | [checkin [dia/mes/ano] [hora/min/sec]] | [checkout [dia] [ano] [hora]]
     public static void lerArquivo() {
         try (BufferedReader br = new BufferedReader(new FileReader(ARQUIVO))) {
             String linha;
 
             while ((linha = br.readLine()) != null) {
-                String dado = linha;
-                Reserva res = new Reserva(Integer.parseInt(dado));
-                dado = br.readLine();
-                res.setStatus(Boolean.parseBoolean(dado));
-                dado = br.readLine();
-                res.getConta().setValorTotal(Double.parseDouble(dado));
-                dado = br.readLine();
+                String[] dado = linha.split(",");
 
-                String day, month, year, hour, min, sec;
-                day = dado;
-                month = br.readLine();
-                year = br.readLine();
-                hour = br.readLine();
-                min = br.readLine();
-                sec = br.readLine();
+                Reserva res = new Reserva("", Integer.parseInt(dado[0]));
+                res.setStatus(Boolean.parseBoolean(dado[1]));
+                res.getConta().setValorTotal(Double.parseDouble(dado[2]));
+
                 res.setCheckIn(
-                        day, month, year, // date
-                        hour, min, sec  // time
+                        dado[3], dado[4], dado[5], // date
+                        dado[6], dado[7], dado[8]  // time
                 );
 
-                day = br.readLine();
-                month = br.readLine();
-                year = br.readLine();
-                hour = br.readLine();
-                min = br.readLine();
-                sec = br.readLine();
-
                 res.setCheckOut(
-                        day, month, year, // date
-                        hour, min, sec  // time
+                        dado[9], dado[10], dado[11], // date
+                        dado[12], dado[13], dado[14] // time
                 );
             }
         } catch (IOException e) {
@@ -55,32 +39,7 @@ public class Arquivo {
     public static void escreverArquivo() {
         try (PrintWriter writer = new PrintWriter(new FileWriter(ARQUIVO, StandardCharsets.UTF_8))) {
             for (Reserva res : Reserva.Reservas.values()) {
-                writer.println(res.getCodigo());
-                writer.println(Objects.equals(res.getStatus(), "Ativo!"));
-                writer.println(res.getConta().calcularTotal());
-
-                writer.println(res.getCheckIn().getDayOfMonth());
-                writer.println(res.getCheckIn().getMonthValue());
-                writer.println(res.getCheckIn().getYear());
-                writer.println(res.getCheckIn().getHour());
-                writer.println(res.getCheckIn().getMinute());
-                writer.println(res.getCheckIn().getSecond());
-                if (res.getCheckOut() == null) {
-                    writer.println("0");
-                    writer.println("0");
-                    writer.println("0");
-
-                    writer.println("0");
-                    writer.println("0");
-                    writer.println("0");
-                } else {
-                    writer.println(res.getCheckOut().getDayOfMonth());
-                    writer.println(res.getCheckOut().getMonth());
-                    writer.println(res.getCheckOut().getYear());
-                    writer.println(res.getCheckOut().getHour());
-                    writer.println(res.getCheckOut().getMinute());
-                    writer.println(res.getCheckOut().getSecond());
-                }
+                writer.println(res.getDados());
             }
         } catch (IOException e) {
             e.printStackTrace();
