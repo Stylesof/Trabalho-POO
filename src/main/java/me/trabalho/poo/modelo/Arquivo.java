@@ -17,18 +17,18 @@ public class Arquivo {
             while ((linha = br.readLine()) != null) {
                 String[] dado = linha.split(",");
 
-                Reserva res = new Reserva("", Integer.parseInt(dado[0]));
-                res.setStatus(Boolean.parseBoolean(dado[1]));
-                res.getConta().setValorTotal(Double.parseDouble(dado[2]));
+                Reserva res = new Reserva(Integer.parseInt(dado[0]), new Hospede(dado[1]));
+                res.setStatus(Boolean.parseBoolean(dado[2]));
+                res.getConta().setValorTotal(Double.parseDouble(dado[3]));
 
                 res.setCheckIn(
-                        dado[3], dado[4], dado[5], // date
-                        dado[6], dado[7], dado[8]  // time
+                        dado[4], dado[5], dado[6], // date
+                        dado[7], dado[8], dado[9]  // time
                 );
 
                 res.setCheckOut(
-                        dado[9], dado[10], dado[11], // date
-                        dado[12], dado[13], dado[14] // time
+                        dado[10], dado[11], dado[12], // date
+                        dado[13], dado[14], dado[15] // time
                 );
             }
         } catch (IOException e) {

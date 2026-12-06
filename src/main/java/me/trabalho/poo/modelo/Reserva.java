@@ -19,7 +19,7 @@ public class Reserva extends Conta {
     private Hospede HospedeResponsavel;
     private List<Hospede> Hospedes = new ArrayList<>();
 
-    public Reserva(String nomeHospedeResponsavel, int codigo) {
+    public Reserva(int codigo, Hospede hospedeResponsavel) {
         super(codigo);
         try {
             if (Reservas.containsKey(codigo)) {
@@ -30,7 +30,7 @@ public class Reserva extends Conta {
                 this.conta = new Conta(this.codigo);
                 this.checkIn = LocalDateTime.now();
                 this.status = "Ativo!";
-                this.HospedeResponsavel = new Hospede(nomeHospedeResponsavel);
+                this.HospedeResponsavel = hospedeResponsavel;
                 this.Hospedes.add(this.HospedeResponsavel);
             }
         } catch (ReservaConflitanteException rc) {
@@ -92,6 +92,8 @@ public class Reserva extends Conta {
         return this.codigo;
     }
 
+    public Hospede getHospedeResponsavel() { return this.HospedeResponsavel; }
+
     public LocalDateTime getCheckIn() {
         return this.checkIn;
     }
@@ -114,7 +116,8 @@ public class Reserva extends Conta {
 
     public String getDados() {
         return
-                this.codigo                             + "," +
+                this.getCodigo()                        + "," +
+                this.HospedeResponsavel.getNome()       + "," +
                 Objects.equals(this.status, "Ativo!") + "," +
                 this.conta.getDados()                   + "," +
                 toStringLocalDateTime(checkIn)          + "," +
@@ -125,27 +128,28 @@ public class Reserva extends Conta {
         String[] dados = this.getDados().split(",");
 
         String dia, mes, ano, hora, min, sec, dia2, mes2, ano2, hora2, min2, sec2;
-        dia = String.format("%02d", Integer.parseInt(dados[3]));
-        mes = String.format("%02d", Integer.parseInt(dados[4]));
-        ano = String.format("%02d", Integer.parseInt(dados[5]));
+        dia = String.format("%02d", Integer.parseInt(dados[4]));
+        mes = String.format("%02d", Integer.parseInt(dados[5]));
+        ano = String.format("%02d", Integer.parseInt(dados[6]));
 
-        hora = String.format("%02d", Integer.parseInt(dados[6]));
-        min = String.format("%02d", Integer.parseInt(dados[7]));
-        sec = String.format("%02d", Integer.parseInt(dados[8]));
+        hora = String.format("%02d", Integer.parseInt(dados[7]));
+        min = String.format("%02d", Integer.parseInt(dados[8]));
+        sec = String.format("%02d", Integer.parseInt(dados[9]));
 
 
-        dia2 = String.format("%02d", Integer.parseInt(dados[9]));
-        mes2 = String.format("%02d", Integer.parseInt(dados[10]));
-        ano2 = String.format("%02d", Integer.parseInt(dados[11]));
+        dia2 = String.format("%02d", Integer.parseInt(dados[10]));
+        mes2 = String.format("%02d", Integer.parseInt(dados[11]));
+        ano2 = String.format("%02d", Integer.parseInt(dados[12]));
 
-        hora2 = String.format("%02d", Integer.parseInt(dados[12]));
-        min2 = String.format("%02d", Integer.parseInt(dados[13]));
-        sec2 = String.format("%02d", Integer.parseInt(dados[14]));
+        hora2 = String.format("%02d", Integer.parseInt(dados[13]));
+        min2 = String.format("%02d", Integer.parseInt(dados[14]));
+        sec2 = String.format("%02d", Integer.parseInt(dados[15]));
 
         return new String[]{
                 dados[0],
+                dados[1],
                 this.getStatus(),
-                "R$ " + dados[2],
+                "R$ " + dados[3],
                 dia + "/" + mes + "/" + ano + " : " + hora + ":" + min + ":" + sec,
                 dia2 + "/" + mes2 + "/" + ano2 + " : " + hora2 + ":" + min2 + ":" + sec2,
         };

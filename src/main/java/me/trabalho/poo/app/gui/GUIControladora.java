@@ -1,6 +1,7 @@
 package me.trabalho.poo.app.gui;
 
 import me.trabalho.poo.modelo.Arquivo;
+import me.trabalho.poo.modelo.Hospede;
 import me.trabalho.poo.modelo.Reserva;
 
 import javax.swing.*;
@@ -129,7 +130,7 @@ public class GUIControladora {
         gbc.gridy = 0;
         painelForm.add(lnome, gbc);
 
-        Dimension size = new Dimension(230, 323);
+        Dimension size = new Dimension(230, 50);
 
         JTextField inome = new JTextField();
         inome.setPreferredSize(size);
@@ -157,7 +158,7 @@ public class GUIControladora {
                 JOptionPane.showMessageDialog(mainFrame, "Por favor, digite um nome.", "Aviso", JOptionPane.WARNING_MESSAGE);
             } else {
                 JOptionPane.showMessageDialog(mainFrame, "Reserva criada");
-                Reserva res = new Reserva(nome, Reserva.Reservas.size());
+                Reserva res = new Reserva(Reserva.Reservas.size(), new Hospede(nome));
                 Arquivo.escreverArquivo();
             }
         });
@@ -169,6 +170,7 @@ public class GUIControladora {
 
         painelI.add(buttons);
 
+        mainFrame.add(painelForm);
         mainFrame.add(painelI);
 
         mainFrame.setContentPane(mainPanel);
@@ -250,7 +252,7 @@ public class GUIControladora {
         System.out.println("Listando reservas");
 
         DefaultTableModel modelo = new DefaultTableModel(
-                new String[]{"codigo", "status", "valor total", "checkIn", "checkOut"},
+                new String[]{"Codigo", "Nome", "Status", "Valor Total", "CheckIn", "CheckOut"},
                 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
