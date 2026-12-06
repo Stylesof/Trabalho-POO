@@ -8,6 +8,10 @@ public class Chale extends Acomodacao {
         super(codigo, identificacao, capacidade, valorDiaria);
     }
 
+    public Chale(int codigo) {
+        super(codigo, "", 3, 120);
+    }
+
     @Override
     public double calcularValor() {
         return super.calcularValor();

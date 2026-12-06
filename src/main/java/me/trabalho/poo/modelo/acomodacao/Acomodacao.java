@@ -14,7 +14,23 @@ public abstract class Acomodacao {
         this.valorDiaria = valorDiaria;
     }
 
+    public int getCodigo() {
+        return this.codigo;
+    }
+
+    public int getCapacidade() {
+        return this.capacidade;
+    }
+
+    public Double getValorDiaria() {
+        return this.valorDiaria;
+    }
+
     public double calcularValor() {
         return valorDiaria;
+    }
+
+    public String getDados() {
+        return this.getCodigo() + "," + this.getClass().getSimpleName() + "," + this.getCapacidade() + "," + this.getValorDiaria();
     }
 }

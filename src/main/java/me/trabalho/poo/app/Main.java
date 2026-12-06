@@ -10,7 +10,7 @@ public class Main {
 
         GUIControladora.init();
 
-        Arquivo.lerArquivo();
+        Arquivo.carregarReservas();
 //
 //        for (Reserva res : Reserva.Reservas.values()) {
 //            System.out.println(res.getDados());

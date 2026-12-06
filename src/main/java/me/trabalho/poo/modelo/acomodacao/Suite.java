@@ -8,6 +8,10 @@ public class Suite extends Acomodacao {
         super(codigo, identificacao, capacidade, valorDiaria);
     }
 
+    public Suite(int codigo) {
+        super(codigo, "", 5, 200);
+    }
+
     @Override
     public double calcularValor() {
         return super.calcularValor();

@@ -3,12 +3,16 @@ package me.trabalho.poo.app.gui;
 import me.trabalho.poo.modelo.Arquivo;
 import me.trabalho.poo.modelo.Hospede;
 import me.trabalho.poo.modelo.Reserva;
+import me.trabalho.poo.modelo.acomodacao.Chale;
+import me.trabalho.poo.modelo.acomodacao.QuartoStandard;
+import me.trabalho.poo.modelo.acomodacao.Suite;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.awt.event.ActionEvent;
+import java.util.Objects;
 
 public class GUIControladora {
 
@@ -126,17 +130,28 @@ public class GUIControladora {
         gbc.insets = new Insets(8, 8, 8, 8);
         gbc.gridx = 0;
 
+        Dimension size = new Dimension(230, 50);
+
         JLabel lnome = new JLabel("Digite o nome do reservista:");
         gbc.gridy = 0;
         painelForm.add(lnome, gbc);
 
-        Dimension size = new Dimension(230, 50);
 
         JTextField inome = new JTextField();
         inome.setPreferredSize(size);
         inome.setMaximumSize(size);
         gbc.gridy = 1;
         painelForm.add(inome, gbc);
+
+        JLabel lacomo = new JLabel("Selecione a acomodacao:");
+        gbc.gridy = 2;
+        painelForm.add(lacomo, gbc);
+
+        String[] opcoes = {"Selecione...", "Chale", "QuartoStandard", "Suite"};
+        JComboBox<String> comboBox = new JComboBox<>(opcoes);
+        gbc.gridy = 3;
+        painelForm.add(comboBox, gbc);
+
 
         size = new Dimension(200, 50);
 
@@ -157,9 +172,27 @@ public class GUIControladora {
             if (nome.isEmpty()) {
                 JOptionPane.showMessageDialog(mainFrame, "Por favor, digite um nome.", "Aviso", JOptionPane.WARNING_MESSAGE);
             } else {
-                JOptionPane.showMessageDialog(mainFrame, "Reserva criada");
-                Reserva res = new Reserva(Reserva.Reservas.size(), new Hospede(nome));
-                Arquivo.escreverArquivo();
+                int codigo = Reserva.Reservas.size();
+                for (int i = 0; i < Reserva.Reservas.size(); i++) {
+                    if (!Reserva.Reservas.containsKey(i)) {
+                        codigo = i;
+                    }
+                }
+
+                Reserva res = switch (Objects.requireNonNull(comboBox.getSelectedItem()).toString()) {
+                    case "Chale" -> new Reserva(codigo, new Hospede(nome), new Chale(codigo));
+                    case "QuartoStandard" -> new Reserva(codigo, new Hospede(nome), new QuartoStandard(codigo));
+                    case "Suite" -> new Reserva(codigo, new Hospede(nome), new Suite(codigo));
+                    default -> null;
+                };
+
+                if (res == null) {
+                    JOptionPane.showMessageDialog(mainFrame, "Selecione um tipo de acomodacao!", "Erro", JOptionPane.ERROR_MESSAGE);
+                } else {
+                    Arquivo.salvarReservas();
+                    JOptionPane.showMessageDialog(mainFrame, "Reserva criada! Codigo da Reserva: " + codigo);
+                }
+
             }
         });
         btn_voltar.addActionListener(GUIControladora::gerenciar);
@@ -229,7 +262,7 @@ public class GUIControladora {
             if (Reserva.Reservas.containsKey(Integer.parseInt(entrada.getText().trim()))) {
                 Reserva.Reservas.remove(Integer.parseInt(entrada.getText().trim()));
                 JOptionPane.showMessageDialog(mainFrame, "Reserva removida", "Aviso", JOptionPane.INFORMATION_MESSAGE);
-                Arquivo.escreverArquivo();
+                Arquivo.salvarReservas();
             } else {
                 JOptionPane.showMessageDialog(mainFrame, "Codigo invalido!", "Erro", JOptionPane.ERROR_MESSAGE);
             }
@@ -252,7 +285,7 @@ public class GUIControladora {
         System.out.println("Listando reservas");
 
         DefaultTableModel modelo = new DefaultTableModel(
-                new String[]{"Codigo", "Nome", "Status", "Valor Total", "CheckIn", "CheckOut"},
+                new String[]{"Codigo", "Nome", "Status", "Valor Total", "Acomodacao", "Capacidade", "CheckIn", "CheckOut"},
                 0) {
             @Override
             public boolean isCellEditable(int row, int column) {

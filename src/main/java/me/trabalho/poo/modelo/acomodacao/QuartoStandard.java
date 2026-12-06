@@ -8,6 +8,10 @@ public class QuartoStandard extends Acomodacao {
         super(codigo, identificacao, capacidade, valorDiaria);
     }
 
+    public QuartoStandard(int codigo) {
+        super(codigo, "", 2, 100);
+    }
+
     @Override
     public double calcularValor() {
         return super.calcularValor();
