@@ -5,6 +5,7 @@ import me.trabalho.poo.modelo.acomodacao.Chale;
 import me.trabalho.poo.modelo.acomodacao.QuartoStandard;
 import me.trabalho.poo.modelo.acomodacao.Suite;
 
+import javax.swing.*;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 
@@ -20,6 +21,10 @@ public class Arquivo {
 
             while ((linha = br.readLine()) != null) {
                 String[] dado = linha.split(",");
+                if (dado.length != 18) {
+                    salvarReservas();
+                    break;
+                }
 
                 Reserva res = new Reserva(Integer.parseInt(dado[0]), new Hospede(dado[1]), carregarAcomodacao(Integer.parseInt(dado[0])));
                 res.setStatus(Boolean.parseBoolean(dado[2]));
