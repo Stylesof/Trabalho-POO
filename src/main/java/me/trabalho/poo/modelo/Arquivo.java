@@ -14,7 +14,7 @@ public class Arquivo {
     private static final String RESERVAS_CSV = "reservas.csv";
     private static final String ACOMODACAO_CSV = "acomodacao.csv";
 
-    // [codigo] | [status] | [valorTotal] | [checkin [dia/mes/ano] [hora/min/sec]] | [checkout [dia] [ano] [hora]]
+    // [codigo] | [status] | [valorTotal] | [acomodacao] | [capacidade] | [checkin [dia/mes/ano] [hora/min/sec]] | [checkout [dia] [ano] [hora]]
     public static void carregarReservas() {
         try (BufferedReader br = new BufferedReader(new FileReader(RESERVAS_CSV))) {
             String linha;
