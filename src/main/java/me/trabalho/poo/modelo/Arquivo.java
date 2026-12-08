@@ -65,7 +65,6 @@ public class Arquivo {
         }
     }
 
-    // eh garantido pelo salvarReservas/carregarReservas q n ira ter um codigo de acomodacao repetido ou faltando
     private static Acomodacao carregarAcomodacao(int codigo) {
         try (BufferedReader br = new BufferedReader(new FileReader(ACOMODACAO_CSV))) {
             String linha;
@@ -88,6 +87,8 @@ public class Arquivo {
         }
         return null;
     }
+
+    // Salva a Acomodacao de todas as reservas
     private static void salvarAcomodacao() {
         try (PrintWriter writer = new PrintWriter(new FileWriter(ACOMODACAO_CSV, StandardCharsets.UTF_8))) {
             System.out.println("tentando salvar a acomodo");

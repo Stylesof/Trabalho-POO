@@ -117,7 +117,6 @@ public class GUIControladora {
         mainFrame.repaint();
     }
 
-
     private static void adicionar_reserva(ActionEvent evt) {
         mainPanel.removeAll();
         System.out.println("Adicionar reserva!");
